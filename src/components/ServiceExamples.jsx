@@ -2,7 +2,7 @@
 import { useState } from 'react'
 
 const BA_ROWS = [
-  ['Mobile speed', 'Score 38', 'Score 98'],
+  ['Look and feel', 'Dated template', 'Real photos, modern design'],
   ['First screen', 'Generic welcome text', 'Offer + order button'],
   ['Bookings', 'Phone calls only', 'Online + WhatsApp'],
 ]
@@ -29,7 +29,6 @@ function OldSite() {
         </div>
       </div>
       <div className="ex-old-foot">© Copyright 2014 Corner Café. All rights reserved. | Site Map</div>
-      <div className="ex-web-score ex-score-bad"><strong>38</strong><span>Speed score<br />on mobile</span></div>
     </div>
   )
 }
@@ -54,7 +53,6 @@ function NewSite() {
           <div className="ex-new-h">Coffee worth<br />crossing the bridge for</div>
           <div className="ex-new-btns"><span className="ex-new-btn">Order online</span><span className="ex-new-btn ghost">Book a table</span></div>
         </div>
-        <div className="ex-web-score"><strong>98</strong><span>Speed score<br />on mobile</span></div>
       </div>
       <div className="ex-new-cards">
         {NEW_CARDS.map(([img, title, note]) => (
