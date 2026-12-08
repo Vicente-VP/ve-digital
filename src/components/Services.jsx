@@ -14,7 +14,7 @@ const SERVICES = [
       'SEO basics set up from day one',
       'Domain, hosting and SSL handled for you',
     ],
-    exampleLabel: 'Example: a café website, built to take orders',
+    exampleLabel: 'Drag the handle: the same café, before and after the rebuild',
     Example: WebExample,
   },
   {

@@ -1,26 +1,97 @@
 // Small illustrated examples shown inside each service. "Corner Café" is a made-up business.
+import { useState } from 'react'
 
-export function WebExample() {
+const BA_ROWS = [
+  ['Mobile speed', 'Score 38', 'Score 98'],
+  ['First screen', 'Generic welcome text', 'Offer + order button'],
+  ['Bookings', 'Phone calls only', 'Online + WhatsApp'],
+]
+
+function OldSite() {
   return (
-    <div className="ex-web" aria-hidden="true">
-      <div className="ex-web-bar"><i></i><i></i><i></i><span>yourcafe.com.au</span></div>
-      <div className="ex-web-page">
-        <div className="ex-web-nav"><b>Corner Café</b><span>Menu</span><span>Catering</span><span>Visit</span></div>
-        <div className="ex-web-hero">
-          <div>
-            <div className="ex-web-eye">Specialty coffee · Manly</div>
-            <div className="ex-web-h">Coffee worth<br />crossing the bridge for</div>
-            <div className="ex-web-btns"><span className="ex-btn-dark">Order online</span><span className="ex-btn-line">Book a table</span></div>
-          </div>
-          <div className="ex-web-img"></div>
+    <div className="ex-old">
+      <div className="ex-old-top">info@cornercafe-example.com.au</div>
+      <div className="ex-old-nav"><b>Corner Café</b><span>Home</span><span>About Us</span><span>Contact</span></div>
+      <div className="ex-old-banner">
+        <div className="ex-old-h">Welcome to the Corner Café website</div>
+        <p>For many years we have offered coffee and food with quality, ethics and respect for our customers.</p>
+      </div>
+      <div className="ex-old-box">
+        <b>About Us</b>
+        <p>Corner Café has been part of the neighbourhood for a long time. Use the menu above to read our history and see photos of the team.</p>
+        <small>* Prices available on request. Please call during business hours.</small>
+      </div>
+      <div className="ex-web-score ex-score-bad"><strong>38</strong><span>Speed score<br />on mobile</span></div>
+    </div>
+  )
+}
+
+function NewSite() {
+  return (
+    <div className="ex-web-page">
+      <div className="ex-web-nav"><b>Corner Café</b><span>Menu</span><span>Catering</span><span>Visit</span></div>
+      <div className="ex-web-hero">
+        <div>
+          <div className="ex-web-eye">Specialty coffee · Manly</div>
+          <div className="ex-web-h">Coffee worth<br />crossing the bridge for</div>
+          <div className="ex-web-btns"><span className="ex-btn-dark">Order online</span><span className="ex-btn-line">Book a table</span></div>
         </div>
-        <div className="ex-web-cards">
-          <div><em></em>Breakfast</div>
-          <div><em></em>Coffee</div>
-          <div><em></em>Catering</div>
-        </div>
+        <div className="ex-web-img"></div>
+      </div>
+      <div className="ex-web-cards">
+        <div><em></em>Breakfast</div>
+        <div><em></em>Coffee</div>
+        <div><em></em>Catering</div>
       </div>
       <div className="ex-web-score"><strong>98</strong><span>Speed score<br />on mobile</span></div>
+    </div>
+  )
+}
+
+export function WebExample() {
+  const [pos, setPos] = useState(50)
+  const [snap, setSnap] = useState(false)
+  const go = (v) => { setSnap(true); setPos(v) }
+
+  return (
+    <div className="ex-ba">
+      <div className="ex-ba-legend" aria-hidden="true">
+        <span className="ex-lbl-old">&#8592; Before · Old site</span>
+        <span className="ex-lbl-new">After · Rebuilt &#8594;</span>
+      </div>
+      <div className={'ex-web' + (snap ? ' ex-snap' : '')} style={{ '--pos': pos + '%' }}>
+        <div className="ex-web-bar" aria-hidden="true"><i></i><i></i><i></i><span>yourcafe.com.au</span></div>
+        <div className="ex-ba-stage">
+          <div aria-hidden="true"><NewSite /></div>
+          <div className="ex-ba-before" aria-hidden="true"><OldSite /></div>
+          <span className="ex-ba-line" aria-hidden="true"><span className="ex-ba-knob">&#8596;</span></span>
+          <input
+            className="ex-ba-range"
+            type="range"
+            min="0"
+            max="100"
+            value={pos}
+            aria-label="Drag to compare the old website with the rebuilt one"
+            onChange={(e) => { setSnap(false); setPos(Number(e.target.value)) }}
+          />
+        </div>
+      </div>
+
+      <div className="ex-ba-rows">
+        {BA_ROWS.map(([label, before, after]) => (
+          <div className="ex-ba-row" key={label}>
+            <span className="ex-ba-k">{label}</span>
+            <s>{before}</s>
+            <b>{after}</b>
+          </div>
+        ))}
+      </div>
+
+      <div className="ex-ba-ctrl">
+        <button type="button" onClick={() => go(100)} aria-pressed={pos === 100}>See before</button>
+        <button type="button" onClick={() => go(50)} aria-pressed={pos === 50}>50 / 50</button>
+        <button type="button" onClick={() => go(0)} aria-pressed={pos === 0}>See after</button>
+      </div>
     </div>
   )
 }
