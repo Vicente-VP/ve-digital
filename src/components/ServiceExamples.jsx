@@ -21,29 +21,50 @@ function OldSite() {
         <p>Corner Café has been part of the neighbourhood for a long time. Use the menu above to read our history and see photos of the team.</p>
         <small>* Prices available on request. Please call during business hours.</small>
       </div>
+      <div className="ex-old-box ex-old-svc">
+        <b>Our Services</b>
+        <div className="ex-old-cols">
+          <i></i>
+          <ul><li>Coffee</li><li>Food</li><li>Catering (call for details)</li><li>Gift vouchers</li></ul>
+        </div>
+      </div>
+      <div className="ex-old-foot">© Copyright 2014 Corner Café. All rights reserved. | Site Map</div>
       <div className="ex-web-score ex-score-bad"><strong>38</strong><span>Speed score<br />on mobile</span></div>
     </div>
   )
 }
 
+const NEW_CARDS = [
+  ['breakfast', 'All-day breakfast', 'From $14'],
+  ['coffee', 'Specialty coffee', 'Roasted weekly'],
+  ['catering', 'Office catering', 'Order by 4pm'],
+]
+
 function NewSite() {
   return (
-    <div className="ex-web-page">
-      <div className="ex-web-nav"><b>Corner Café</b><span>Menu</span><span>Catering</span><span>Visit</span></div>
-      <div className="ex-web-hero">
-        <div>
-          <div className="ex-web-eye">Specialty coffee · Manly</div>
-          <div className="ex-web-h">Coffee worth<br />crossing the bridge for</div>
-          <div className="ex-web-btns"><span className="ex-btn-dark">Order online</span><span className="ex-btn-line">Book a table</span></div>
+    <div className="ex-new">
+      <div className="ex-new-hero">
+        <img src="/images/cafe/hero.webp" alt="" loading="lazy" decoding="async" />
+        <div className="ex-new-nav">
+          <b>Corner Café</b><span>Menu</span><span>Catering</span><span>Visit</span>
+          <span className="ex-new-pill">Order</span>
         </div>
-        <div className="ex-web-img"></div>
+        <div className="ex-new-copy">
+          <div className="ex-new-eye">Specialty coffee · Sydney</div>
+          <div className="ex-new-h">Coffee worth<br />crossing the bridge for</div>
+          <div className="ex-new-btns"><span className="ex-new-btn">Order online</span><span className="ex-new-btn ghost">Book a table</span></div>
+        </div>
+        <div className="ex-web-score"><strong>98</strong><span>Speed score<br />on mobile</span></div>
       </div>
-      <div className="ex-web-cards">
-        <div><em></em>Breakfast</div>
-        <div><em></em>Coffee</div>
-        <div><em></em>Catering</div>
+      <div className="ex-new-cards">
+        {NEW_CARDS.map(([img, title, note]) => (
+          <div className="ex-new-card" key={img}>
+            <img src={`/images/cafe/${img}.webp`} alt="" loading="lazy" decoding="async" />
+            <b>{title}</b>
+            <small>{note}</small>
+          </div>
+        ))}
       </div>
-      <div className="ex-web-score"><strong>98</strong><span>Speed score<br />on mobile</span></div>
     </div>
   )
 }
